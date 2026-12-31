@@ -15,7 +15,7 @@ import (
 	flanksourceCtx "github.com/flanksource/commons-db/context"
 	"github.com/flanksource/commons-db/kubernetes"
 	"github.com/flanksource/commons/logger"
-	"github.com/flanksource/gomplate/v3/base64"
+	"github.com/flanksource/gomplate/v4/base64"
 	"sigs.k8s.io/yaml"
 
 	"github.com/flanksource/commons-test/command"
@@ -189,8 +189,8 @@ func (h *HelmChart) Install() error {
 	logger.Infof("Installing Helm chart %s in namespace %s", h.chartPath, h.namespace)
 	h.helm = h.command()
 	result, err := h.helm("install", h.releaseName, h.chartPath, "--create-namespace")
-	logger.Errorf(result.Pretty().ANSI())
-	logger.Errorf(result.Output())
+	logger.Errorf("%s", result.Pretty().ANSI())
+	logger.Errorf("%s", result.Output())
 	return err
 }
 
@@ -204,8 +204,8 @@ func (h *HelmChart) Upgrade() error {
 	h.helm = h.command()
 
 	result, err := h.helm("upgrade", h.releaseName, h.chartPath)
-	logger.Infof(result.Pretty().ANSI())
-	logger.Errorf(result.Output())
+	logger.Infof("%s", result.Pretty().ANSI())
+	logger.Errorf("%s", result.Output())
 	return err
 }
 
