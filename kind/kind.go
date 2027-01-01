@@ -282,14 +282,14 @@ func SetupIngress(client *kubernetes.Client) error {
 
 	resp, err := arkade("install", "ingress-nginx")
 	if resp != nil {
-		logger.Infof(resp.PrettyFull().ANSI())
+		logger.Infof("%s", resp.PrettyFull().ANSI())
 	}
 	if err != nil {
 		return err
 	}
 	resp, err = arkade("install", "cert-manager")
 	if resp != nil {
-		logger.Infof(resp.PrettyFull().ANSI())
+		logger.Infof("%s", resp.PrettyFull().ANSI())
 	}
 
 	return err
